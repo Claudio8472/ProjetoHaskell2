@@ -1,0 +1,418 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{mathptmx} % Define o tipo de letra para Times New Roman
+\geometry{top=3cm, bottom=3cm, left=3cm, right=3cm}
+
+\lstset{
+    language=Haskell,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!60!black},
+    stringstyle=\color{purple},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    breaklines=true,
+    frame=single
+}
+
+\begin{document}
+
+% --- CAPA ESTILIZADA DA UNIVERSIDADE LICUNGO ---
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    {\Large \textbf{UNIVERSIDADE LICUNGO} \par}
+    \vspace{0.5cm}
+    {\large \textbf{Faculdade de Ciências e Tecnologia} \par}
+    {\large \textbf{Curso de Licenciatura em Informática} \par}
+    \vspace{1.5cm}
+    {\large \textbf{Cadeira: Laboratório de Informática} \par}
+    \vspace{1.5cm}
+    {\Large \textbf{Trabalho Prático Integrado}} \\
+    \vspace{0.5cm}
+    {\large Tema: Desenvolvimento de um Pequeno Projeto em Haskell \\ com Controlo de Versões e Documentação em LaTeX} \par
+    \vspace{1.5cm}
+    
+    \begin{flushleft}
+    \textbf{Discentes:} \\
+    \vspace{0.3cm}
+    Latifo José Manuel Campos (Líder) \\
+    Adélcio Abudo Amudane \\
+    Domingos Raul João \\
+    Samuel António Madonda \\
+    Sidney Nordino Damodar \\
+    \end{flushleft}
+    
+    \vspace{1cm}
+    \begin{flushright}
+    \textbf{Docente:} \\
+    \vspace{0.3cm}
+    Daniel Gimo \\
+    \end{flushright}
+    
+    \vfill
+    {\large \textbf{Beira} \par}
+    {\large \textbf{2026} \par}
+\end{titlepage}
+
+% --- ÍNDICE ---
+\tableofcontents
+\newpage
+
+% --- 1. INTRODUÇÃO ---
+\section{Introdução}
+O presente relatório descreve o desenvolvimento de uma aplicação de gestão de lista de estudantes utilizando a linguagem de programação Haskell, no âmbito da disciplina. O projeto teve como objetivo aplicar os conhecimentos adquiridos sobre programação funcional através da implementação de uma aplicação simples e interativa.
+
+A aplicação desenvolvida permite inserir estudantes, listar os estudantes registados, contar o número total de estudantes e procurar um estudante pelo nome. Durante o desenvolvimento, foi utilizado o sistema operativo Linux para a compilação e execução do programa, bem como o Git e o GitHub para o controlo de versões e gestão do código-fonte.
+
+Para a elaboração da documentação técnica foi utilizado o LaTeX, permitindo organizar o relatório de forma estruturada e conforme os requisitos do trabalho.
+
+% --- 2. OBJETIVOS ---
+\section{Objetivos}
+
+\subsection{Objetivo Geral}
+Desenvolver uma aplicação interativa para a gestão de uma lista de estudantes utilizando a linguagem de programação funcional Haskell, aplicando os conceitos fundamentais da programação funcional e recorrendo às ferramentas Linux, Git, GitHub e LaTeX para o desenvolvimento, controlo de versões, documentação e gestão do projeto.
+
+\subsection{Objetivos Específicos}
+\begin{itemize}
+    \item Implementar uma aplicação que permita inserir estudantes.
+    \item Listar os estudantes registados.
+    \item Contar o número de estudantes existentes.
+    \item Pesquisar estudantes pelo nome.
+    \item Aplicar listas e recursividade na implementação da aplicação.
+    \item Utilizar o Git e o GitHub para o controlo de versões.
+    \item Utilizar o Linux como ambiente de desenvolvimento.
+    \item Elaborar o relatório técnico em LaTeX.
+    \item Testar e validar o funcionamento da aplicação.
+\end{itemize}
+
+% --- 3. METODOLOGIA ---
+\section{Metodologia}
+
+\subsection{Metodologia de Desenvolvimento}
+Para o desenvolvimento deste projeto foi adotada uma metodologia prática e incremental. Inicialmente, foi realizada a análise dos requisitos do sistema, seguida do planeamento das atividades e da implementação da aplicação em Haskell.
+
+O desenvolvimento decorreu em ambiente Linux, utilizando o compilador GHC para compilar e executar o programa. O controlo de versões foi efetuado com o Git, enquanto o GitHub foi utilizado para o alojamento e sincronização do repositório.
+
+Após a implementação, foram realizados testes funcionais para validar as operações de inserção, listagem, contagem e pesquisa de estudantes. Por fim, a documentação do projeto foi elaborada em LaTeX, garantindo uma apresentação organizada e de acordo com as normas académicas.
+
+% --- 4. DESENVOLVIMENTO ---
+\section{Desenvolvimento}
+O desenvolvimento da aplicação foi realizado utilizando a linguagem de programação funcional Haskell, tendo como objetivo implementar um sistema interativo para a gestão de uma lista de estudantes. Durante a implementação, foram aplicados os principais conceitos da programação funcional abordados na disciplina, tais como a utilização de listas, recursividade, correspondência de padrões (\textit{pattern matching}), funções da biblioteca padrão e operações de entrada e saída através da mónada \texttt{IO}.
+
+Antes da implementação, foi efetuada a análise dos requisitos definidos no enunciado do trabalho, identificando as funcionalidades obrigatórias da aplicação: inserir estudantes, listar estudantes registados, contar o número total de estudantes e procurar um estudante pelo nome. Com base nesses requisitos, foi elaborado o planeamento do desenvolvimento, permitindo implementar cada funcionalidade de forma organizada e incremental.
+
+A aplicação foi estruturada para funcionar através de um menu interativo apresentado na consola, permitindo ao utilizador selecionar as diferentes operações disponíveis. Quando o programa é iniciado, é criada uma lista vazia de estudantes, que é utilizada para armazenar os dados introduzidos durante a execução. O sistema permanece em funcionamento até que o utilizador selecione a opção "Sair", garantindo uma interação contínua através da chamada recursiva da função principal.
+
+As funcionalidades foram desenvolvidas de forma modular. Inicialmente foi implementada a inserção de estudantes, permitindo adicionar novos nomes à lista. Em seguida foi desenvolvida a funcionalidade de listagem, responsável por apresentar todos os estudantes registados de forma organizada e numerada. Posteriormente foi implementada a contagem automática do número de estudantes existentes na lista, utilizando a função \texttt{length}, e por fim a pesquisa de estudantes através da função \texttt{elem}, que verifica se um determinado nome existe na lista.
+
+Durante o desenvolvimento foram utilizados os princípios da imutabilidade dos dados característicos da linguagem Haskell. Sempre que um novo estudante é inserido, a lista original não é modificada; em vez disso, é criada uma nova lista contendo os dados atualizados. Esta abordagem torna a aplicação mais segura, previsível e consistente, reduzindo a possibilidade de erros relacionados com a alteração direta dos dados.
+
+Para a compilação e execução da aplicação foi utilizado o sistema operativo Linux, recorrendo ao compilador Glasgow Haskell Compiler (GHC). O Git foi utilizado para efetuar o controlo de versões do projeto, registando todas as alterações realizadas no código através de \textit{commits}. Além disso, foi criada uma \textit{branch} específica para o desenvolvimento de funcionalidades, posteriormente integrada na ramificação principal através da operação de \textit{merge}, conforme os requisitos do trabalho.
+
+O projeto foi armazenado num repositório remoto no GitHub, permitindo manter uma cópia de segurança do código-fonte, acompanhar o histórico de desenvolvimento e facilitar a colaboração entre os membros do grupo. Para autenticação durante o envio das alterações ao repositório remoto foi utilizado um Personal Access Token (PAT), método atualmente recomendado pelo GitHub para operações realizadas por HTTPS.
+
+Por fim, a documentação técnica foi elaborada utilizando o LaTeX, ferramenta que permitiu estruturar o relatório de forma organizada, incluindo capa, índice automático, secções, figuras, legendas, referências bibliográficas e formatação adequada aos padrões académicos.
+
+Após a implementação de todas as funcionalidades, foram realizados testes funcionais para verificar o correto comportamento da aplicação. Os resultados obtidos demonstraram que o sistema executa corretamente todas as operações previstas no enunciado, permitindo inserir, listar, contar e pesquisar estudantes de forma eficiente. As capturas de ecrã apresentadas ao longo do relatório comprovam o funcionamento da aplicação, bem como a utilização do Linux, do Git e do GitHub durante todo o processo de desenvolvimento.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.85\textwidth]{linux.png}
+\caption{Execução de comandos Linux utilizados durante o desenvolvimento da aplicação, demonstrando a navegação entre diretórios e a administração dos ficheiros do projeto através do terminal.}
+\label{fig:linux_commands}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.85\textwidth]{git.png}
+\caption{Visualização da árvore de 8 commits e ramos controlados através do Git.}
+\label{fig:git_log}
+\end{figure}
+
+\newpage
+
+% --- 5. EXPLICAÇÃO DO CÓDIGO ---
+\section{Explicação do Código}
+A aplicação desenvolvida foi implementada utilizando a linguagem de programação funcional Haskell, reconhecida pela sua forte tipagem, imutabilidade dos dados e utilização de funções puras. Diferentemente das linguagens imperativas, nas quais o estado do programa é alterado continuamente através da modificação de variáveis, o Haskell privilegia a utilização de funções que recebem dados como entrada e produzem novos resultados sem alterar os valores existentes. Esta abordagem contribui para a construção de programas mais seguros, previsíveis, modulares e fáceis de manter (Bird, 2015).
+
+O programa desenvolvido tem como finalidade gerir uma lista de estudantes através de uma interface interativa executada no terminal. Para isso, foram implementadas funcionalidades que permitem inserir novos estudantes, listar os estudantes registados, contar o número total de elementos existentes e pesquisar estudantes pelo nome. Todas estas operações são realizadas sobre uma lista de cadeias de caracteres (\texttt{[String]}), utilizada como estrutura principal de armazenamento dos dados.
+
+A organização do código foi realizada de forma modular, distribuindo cada responsabilidade por funções específicas. Esta estrutura facilita a leitura e compreensão do código, reduz a duplicação de instruções e possibilita a manutenção e expansão da aplicação, permitindo adicionar novas funcionalidades sem comprometer a organização do sistema.
+
+Durante a implementação foram aplicados diversos conceitos fundamentais da programação funcional estudados ao longo da disciplina, entre os quais se destacam:
+\begin{itemize}
+    \item utilização de listas como estrutura principal de armazenamento dos estudantes;
+    \item recursividade para manter o funcionamento contínuo da aplicação;
+    \item utilização de funções predefinidas da biblioteca padrão do Haskell;
+    \item operações de entrada e saída através da mónada \texttt{IO};
+    \item estruturas condicionais para o controlo das opções do menu;
+    \item utilização de funções de manipulação de listas, como \texttt{length}, \texttt{elem}, \texttt{null}, \texttt{zip} e \texttt{mapM\_};
+    \item imutabilidade dos dados, garantindo que cada alteração resulta na criação de uma nova lista.
+\end{itemize}
+
+A combinação destes conceitos permitiu desenvolver uma aplicação simples, organizada e eficiente, cumprindo todos os requisitos definidos no enunciado do projeto. Nas secções seguintes é apresentada uma descrição detalhada das principais funções implementadas, explicando o seu funcionamento, a sua finalidade e a forma como interagem para garantir o correto funcionamento da aplicação.
+
+\subsection{Função Principal da Aplicação}
+A execução da aplicação inicia-se através da função \texttt{main}, que constitui o ponto de entrada de qualquer programa desenvolvido em Haskell. É nesta função que o sistema realiza a inicialização da aplicação, apresenta uma mensagem de boas-vindas ao utilizador e inicia o ciclo principal responsável pela interação com o sistema.
+
+O código correspondente encontra-se apresentado a seguir:
+\begin{lstlisting}[language=Haskell]
+main :: IO ()
+main = do
+    putStrLn "Bem-vindo ao Sistema de Gestao de Estudantes!"
+    loop []
+\end{lstlisting}
+
+A declaração \texttt{main :: IO ()} indica que a função pertence ao tipo \texttt{IO} (Input/Output), o que significa que executa operações de entrada e saída, como apresentar mensagens no ecrã e ler informações introduzidas pelo utilizador através do teclado. Em Haskell, qualquer função que interaja com o utilizador deve pertencer à mónada \texttt{IO}, garantindo que estas operações são realizadas de forma controlada.
+
+A instrução \texttt{putStrLn} é utilizada para apresentar uma mensagem de boas-vindas no terminal, informando o utilizador de que o sistema foi iniciado com sucesso.
+
+De seguida, é executada a instrução \texttt{loop []}. Esta chamada invoca a função \texttt{loop}, responsável pelo funcionamento contínuo da aplicação. O parâmetro \texttt{[]} representa uma lista vazia, indicando que, no início da execução, ainda não existe nenhum estudante registado no sistema.
+
+Ao longo da utilização da aplicação, sempre que um novo estudante é inserido, é criada uma nova lista contendo todos os estudantes anteriormente registados e o novo elemento adicionado. Essa nova lista é passada novamente para a função \texttt{loop}, permitindo que os dados sejam preservados durante toda a execução do programa.
+
+\subsection{Funcionamento da Função loop}
+A função \texttt{loop} constitui o núcleo principal da aplicação, sendo responsável por manter o programa em execução e gerir toda a interação entre o utilizador e o sistema. É através desta função que o menu principal é apresentado, as opções introduzidas pelo utilizador são processadas e as diferentes funcionalidades da aplicação são executadas.
+
+Ao contrário de muitas linguagens de programação imperativas, nas quais a repetição de instruções é normalmente realizada através de estruturas iterativas como \textit{for}, \textit{while} ou \textit{do...while}, em Haskell este comportamento é obtido recorrendo à recursividade. Assim, após a conclusão de cada operação, a função \texttt{loop} chama novamente a si própria, garantindo que o menu seja apresentado repetidamente até que o utilizador selecione a opção de saída.
+
+A assinatura da função é apresentada a seguir:
+\begin{lstlisting}[language=Haskell]
+loop :: [String] -> IO ()
+loop estudantes = do
+\end{lstlisting}
+
+Esta declaração indica que a função \texttt{loop} recebe como argumento uma lista de cadeias de caracteres (\texttt{[String]}), correspondente aos nomes dos estudantes registados, e devolve uma operação do tipo \texttt{IO ()}, uma vez que realiza operações de entrada e saída, como a leitura de dados introduzidos pelo utilizador e a apresentação de mensagens no terminal.
+
+O parâmetro \texttt{estudantes} representa o estado atual da aplicação. Sempre que um novo estudante é inserido, a lista existente não é modificada diretamente, pois em Haskell os dados são imutáveis. Em vez disso, é criada uma nova lista contendo os dados atualizados.
+
+\subsubsection*{Apresentação do Menu}
+Sempre que a função é executada, o primeiro passo consiste em apresentar o menu principal da aplicação:
+\begin{lstlisting}[language=Haskell]
+putStrLn "\n===== MENU ====="
+putStrLn "1 - Inserir estudante"
+putStrLn "2 - Listar estudantes"
+putStrLn "3 - Contar estudantes"
+putStrLn "4 - Procurar estudante"
+putStrLn "5 - Sair"
+\end{lstlisting}
+
+\subsubsection*{Leitura da Opção Escolhida}
+Depois de apresentar o menu, o sistema solicita ao utilizador a introdução de uma opção:
+\begin{lstlisting}[language=Haskell]
+putStr "Escolha uma opcao: "
+hFlush stdout
+opcao <- getLine
+\end{lstlisting}
+A função \texttt{putStr} apresenta a mensagem sem mudar de linha, permitindo que o utilizador escreva imediatamente a sua resposta. Em seguida, é utilizada a função \texttt{hFlush stdout}, cuja finalidade é garantir que a mensagem seja apresentada imediatamente no ecrã. Por fim, a função \texttt{getLine} lê a informação introduzida pelo utilizador através do teclado.
+
+\subsubsection*{Fluxo de Execução da Aplicação}
+Após a leitura da opção escolhida, o programa verifica qual a operação correspondente e executa a funcionalidade adequada. O fluxo de execução pode ser representado pelo seguinte esquema:
+
+\begin{verbatim}
+Início da aplicação
+        |
+        v
+ Apresentação do menu
+        |
+        v
+ Leitura da opção
+        |
+        v
+ Execução da funcionalidade
+        |
+        v
+ Atualização da lista de estudantes
+        |
+        v
+ Regresso ao menu principal
+\end{verbatim}
+
+\subsection{Listagem dos Estudantes}
+A funcionalidade de listagem de estudantes permite apresentar ao utilizador todos os estudantes previamente registados no sistema. Esta operação é essencial para que o utilizador possa consultar, a qualquer momento, os dados armazenados durante a execução da aplicação.
+
+A implementação desta funcionalidade evidencia a utilização de conceitos fundamentais da programação funcional em Haskell. Embora a linguagem disponibilize funções de ordem superior para percorrer listas, como \texttt{map} e \texttt{mapM\_}, o funcionamento da aplicação baseia-se no paradigma funcional, que privilegia a utilização de funções em detrimento dos ciclos tradicionais (\textit{for} e \textit{while}) existentes nas linguagens imperativas (Hutton, 2016).
+
+Inicialmente, o programa verifica se a lista de estudantes se encontra vazia através da função \texttt{null}:
+\begin{lstlisting}[language=Haskell]
+if null estudantes
+\end{lstlisting}
+
+A função \texttt{null} devolve o valor \texttt{True} quando a lista não contém qualquer elemento e \texttt{False} quando existe pelo menos um estudante registado. Caso a lista esteja vazia, o sistema informa o utilizador de que não existem estudantes para apresentar.
+
+Quando a lista contém elementos, o programa utiliza a função \texttt{zip} para associar automaticamente um número sequencial a cada estudante:
+\begin{lstlisting}[language=Haskell]
+zip [1..] estudantes
+\end{lstlisting}
+
+Esta instrução combina a lista infinita de números naturais (\texttt{[1..]}) com a lista de estudantes, produzindo uma lista de pares. Por exemplo, se a lista de estudantes for:
+\begin{lstlisting}[language=Haskell]
+["Maria", "Joao", "Carlos"]
+\end{lstlisting}
+o resultado da função \texttt{zip} será:
+\begin{lstlisting}[language=Haskell]
+[(1,"Maria"), (2,"Joao"), (3,"Carlos")]
+\end{lstlisting}
+
+Posteriormente, a função \texttt{mapM\_} percorre todos os elementos da lista e imprime cada estudante no terminal de forma organizada e numerada:
+\begin{lstlisting}[language=Haskell]
+mapM_ (\(i,nome) -> putStrLn (show i ++ ". " ++ nome)) (zip [1..] estudantes)
+\end{lstlisting}
+
+Nesta instrução, a função \texttt{show} converte o número inteiro para texto, permitindo concatená-lo com o nome do estudante através do operador \texttt{++}. O resultado apresentado ao utilizador é semelhante ao seguinte:
+\begin{verbatim}
+1. Maria
+2. Joao
+3. Carlos
+\end{verbatim}
+
+A utilização de \texttt{zip} e \texttt{mapM\_} permite percorrer toda a lista de forma simples, elegante e eficiente, seguindo os princípios da programação funcional. Em vez de recorrer a variáveis de controlo e ciclos iterativos, Haskell utiliza funções de ordem superior que recebem outras funções como argumento, tornando o código mais legível, modular e fácil de manter.
+
+Esta funcionalidade demonstra ainda a importância das listas como estrutura de dados principal da aplicação, uma vez que todos os estudantes são armazenados e percorridos através desta estrutura. Desta forma, o sistema consegue apresentar todos os registos existentes de forma organizada, permitindo ao utilizador consultar facilmente a informação armazenada durante a execução do programa.
+
+\subsubsection*{Recursividade e Correspondência de Padrões}
+A função \texttt{listarEstudantes} utiliza correspondência de padrões (\textit{pattern matching}) para analisar o conteúdo da lista recebida como argumento.
+O primeiro padrão \texttt{listarEstudantes []} representa o caso base da recursividade, ou seja, quando a lista está vazia. O segundo padrão \texttt{listarEstudantes (x:xs)} representa uma lista não vazia, dividida em duas partes:
+\begin{itemize}
+    \item \textbf{x:} representa o primeiro elemento da lista (cabeça);
+    \item \textbf{xs:} representa o restante dos elementos (cauda).
+\end{itemize}
+
+\subsubsection*{Ausência de Estruturas de Repetição Imperativas}
+O processo ocorre da seguinte forma:
+\begin{enumerate}
+    \item A função recebe a lista completa de estudantes;
+    \item O primeiro nome é apresentado através de \texttt{putStrLn};
+    \item A função chama-se novamente passando apenas o restante da lista;
+    \item O processo continua até atingir uma lista vazia.
+\end{enumerate}
+
+Este comportamento pode ser representado de forma abstrata como:
+\begin{verbatim}
+listarEstudantes [João, Ana, Pedro]
+-> imprime João -> chama listarEstudantes [Ana, Pedro]
+-> imprime Ana -> chama listarEstudantes [Pedro]
+-> imprime Pedro -> chama listarEstudantes []
+-> termina
+\end{verbatim}
+
+\subsubsection*{Eficiência da Operação}
+A complexidade temporal desta operação é de $O(n)$, em que $n$ representa o número total de estudantes armazenados na lista. Esta complexidade ocorre porque, para apresentar todos os estudantes ao utilizador, o programa necessita de percorrer todos os elementos da lista, executando uma operação de impressão para cada um deles.
+
+Durante este processo, funções como \texttt{zip} e \texttt{mapM\_} percorrem sequencialmente a lista, sem realizar pesquisas adicionais ou acessos aleatórios aos elementos. Assim, o tempo de execução cresce de forma linear em relação ao número de estudantes registados. Por exemplo, se a lista contiver 10 estudantes, serão efetuadas aproximadamente 10 operações de impressão; se contiver 100 estudantes, serão necessárias aproximadamente 100 operações.
+
+Relativamente à utilização de memória, esta funcionalidade apresenta uma utilização reduzida, uma vez que apenas são criadas estruturas temporárias para numerar os estudantes durante a execução da função \texttt{zip}. Não são efetuadas modificações na lista original, respeitando o princípio da imutabilidade dos dados característico da linguagem Haskell.
+
+Embora uma complexidade $O(n)$ possa representar um aumento do tempo de execução em listas muito grandes, esta solução é considerada adequada para os objetivos do projeto, uma vez que a aplicação foi desenvolvida para gerir listas de estudantes de dimensão reduzida ou moderada. Além disso, a simplicidade da implementação e a clareza do código tornam esta abordagem apropriada para uma aplicação académica baseada nos princípios da programação funcional.
+
+\subsection{Pesquisa de Estudantes}
+A funcionalidade de pesquisa de estudantes permite verificar se um determinado estudante se encontra registado na lista de dados da aplicação. Esta operação foi associada à opção 4 do menu principal, permitindo ao utilizador introduzir o nome de um estudante e obter uma resposta imediata sobre a sua existência no sistema.
+
+Quando esta opção é selecionada, o programa solicita ao utilizador que introduza o nome do estudante a pesquisar através da função \texttt{getLine}, responsável pela leitura de dados introduzidos no teclado.
+\begin{lstlisting}[language=Haskell]
+"4" -> do
+    putStr "Introduza o nome a procurar: "
+    hFlush stdout
+    nomePesquisa <- getLine
+
+    if nomePesquisa `elem` estudantes
+        then putStrLn "Estudante encontrado no sistema."
+        else putStrLn "Estudante nao encontrado."
+
+    loop estudantes
+\end{lstlisting}
+
+\subsubsection*{Utilização do Operador elem}
+A verificação da existência de um estudante é realizada através da função predefinida \texttt{elem}. Esta função recebe um elemento e uma lista, retornando um valor lógico do tipo \texttt{Bool}, podendo assumir os valores \texttt{True} ou \texttt{False}. No contexto da aplicação, o operador infixo \texttt{nomePesquisa `elem` estudantes} permite uma leitura mais natural da condição.
+
+\subsubsection*{Pesquisa Sequencial em Listas}
+Como a estrutura utilizada para armazenar os estudantes é uma lista simplesmente ligada, a operação de pesquisa é realizada de forma sequencial. No pior caso, a complexidade temporal desta operação é de $O(n)$, em que $n$ representa o número de estudantes existentes na lista. Isto acontece porque a função \texttt{elem} percorre os elementos sequencialmente até encontrar o estudante procurado ou até atingir o final da lista.
+
+No melhor caso, quando o estudante se encontra na primeira posição da lista, a pesquisa termina rapidamente. No pior caso, quando o estudante não existe ou se encontra na última posição, é necessário percorrer todos os elementos da lista.
+
+Apesar desta complexidade linear, esta abordagem é adequada para os objetivos do projeto, uma vez que a aplicação foi desenvolvida para gerir listas de estudantes de pequena ou média dimensão, oferecendo uma implementação simples, legível e compatível com os princípios da programação funcional em Haskell.
+
+\subsection{Síntese da Implementação}
+A Tabela \ref{tab:sintese} apresenta um resumo dos principais conceitos de programação funcional aplicados no desenvolvimento da aplicação de gestão de estudantes. Cada conceito desempenhou um papel importante na implementação das funcionalidades do sistema, contribuindo para a construção de um código organizado, modular e de fácil compreensão.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|l|p{7.5cm}|}
+\hline
+\textbf{Conceito Aplicado} & \textbf{Função / Operador} & \textbf{Objetivo no Projeto} \\ \hline
+Imutabilidade & \texttt{++} (Concatenação) & Criar uma nova lista durante a inserção de estudantes sem modificar diretamente os dados existentes (Bird, 2015). \\ \hline
+Recursividade & \texttt{loop estudantes} & Manter o programa em execução contínua sem recorrer a estruturas imperativas como \texttt{while} ou \texttt{for}. \\ \hline
+Efeitos Colaterais & Mónada \texttt{IO} / \texttt{mapM\_} & Controlar operações de entrada e saída, separando a lógica funcional das interações com o utilizador (Thompson, 2011). \\ \hline
+Lazy Evaluation & \texttt{zip [1..]} & Gerar índices automaticamente apenas quando necessários, evitando desperdício de memória. \\ \hline
+Pattern Matching & \texttt{case ... of} & Controlar diferentes opções do menu através da correspondência de padrões, tornando o código mais organizado e legível. \\ \hline
+\end{tabular}
+\caption{Síntese dos conceitos de programação funcional aplicados.}
+\label{tab:sintese}
+\end{table}
+
+A implementação desenvolvida demonstra a aplicação prática dos principais conceitos estudados na disciplina de Programação Funcional. Através da utilização de listas imutáveis, funções recursivas, funções de ordem superior e operações de entrada e saída por meio da mónada \texttt{IO}, foi possível desenvolver uma aplicação simples, interativa e eficiente para a gestão de estudantes.
+
+Além de cumprir os requisitos definidos no enunciado, o projeto evidencia as vantagens da programação funcional na construção de software mais seguro e previsível, uma vez que a imutabilidade dos dados reduz a ocorrência de efeitos colaterais e facilita a manutenção do código. A organização modular da aplicação também contribui para futuras melhorias, permitindo adicionar novas funcionalidades sem alterar significativamente a estrutura existente.
+
+Em síntese, a aplicação permitiu consolidar os conhecimentos adquiridos ao longo da disciplina, demonstrando a utilização integrada dos conceitos fundamentais da linguagem Haskell e das ferramentas de desenvolvimento utilizadas durante o projeto, nomeadamente o Linux, do Git, do GitHub e do LaTeX.
+
+\newpage
+
+% --- 6. RESULTADOS DE EXECUÇÃO E CAPTURAS ---
+\section{Resultados de Execução e Capturas de Ecrã}
+Após a conclusão da implementação da aplicação, foram realizados diversos testes funcionais com o objetivo de validar o correto funcionamento de todas as funcionalidades previstas no enunciado do projeto. Os testes foram executados no sistema operativo Linux, recorrendo ao compilador Glasgow Haskell Compiler (GHC) para a compilação e execução do programa.
+
+Durante a fase de testes foram verificadas as funcionalidades de inserção, listagem, contagem e pesquisa de estudantes, bem como o comportamento do menu interativo e da função recursiva responsável pelo funcionamento contínuo da aplicação. Os resultados obtidos demonstraram que todas as operações foram executadas corretamente, respondendo de forma adequada às ações do utilizador.
+
+As capturas de ecrã apresentadas nas secções seguintes evidenciam as diferentes etapas do desenvolvimento e da execução da aplicação, comprovando igualmente a utilização do sistema operativo Linux, do Git e do GitHub durante a realização do projeto.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.85\textwidth]{haskell.png}
+\caption{Interface de execução interativa da aplicação de Gestão de Estudantes no Linux.}
+\label{fig:haskell_run}
+\end{figure}
+
+Como demonstrado na Figura \ref{fig:haskell_run}, o comportamento recursivo assegura a correta manutenção destes dados do estado da lista em memória até ao encerramento da sessão de teste.
+
+\subsection{Análise dos Resultados}
+Com base nos testes realizados e nas capturas de ecrã apresentadas, verifica-se que todas as funcionalidades previstas no enunciado foram implementadas com sucesso. A aplicação permite inserir novos estudantes, listar todos os registos existentes, contar automaticamente o número de estudantes e efctuar pesquisas pelo nome.
+
+Os testes demonstram ainda que o programa mantém corretamente o estado da lista durante a execução, utilizando os princípios da programação funcional em Haskell. A utilização do Linux, do Git e do GitHub durante o desenvolvimento também ficou evidenciada, cumprindo os requisitos definidos para o projeto.
+
+% --- 7. CONCLUSÃO ---
+\section{Conclusão}
+O desenvolvimento deste projeto permitiu consolidar os conhecimentos adquiridos na disciplina de Programação Funcional, proporcionando uma compreensão prática dos principais conceitos da linguagem Haskell, tais como a utilização de listas, recursividade, imutabilidade dos dados e funções puras. A implementação da aplicação de gestão de estudantes demonstrou que é possível desenvolver soluções simples, organizadas e eficientes recorrendo ao paradigma funcional.
+
+Além da programação em Haskell, o projeto proporcionou experiência na utilização de ferramentas amplamente empregadas no desenvolvimento de software. O sistema operativo Linux foi utilizado para a compilação e execução da aplicação, enquanto o Git e o GitHub permitiram efetuar o controlo de versões, gerir o histórico de alterações e facilitar a organização do desenvolvimento. A documentação técnica foi elaborada em LaTeX, possibilitando a produção de um relatório estruturado e conforme as normas académicas.
+
+Os testes realizados confirmaram o correto funcionamento de todas as funcionalidades implementadas, nomeadamente a inserção, listagem, contagem e pesquisa de estudantes. Desta forma, considera-se que os objetivos definidos para o projeto foram alcançados, contribuindo para o desenvolvimento de competências técnicas em programação funcional, utilização de ferramentas de desenvolvimento e elaboração de documentação técnica, conhecimentos que serão importantes para futuros projetos académicos e profissionais.
+
+% --- 8. REFERÊNCIAS ---
+\begin{thebibliography}{9}
+\bibitem{ghc} 
+GHC Team, \emph{The Glasgow Haskell Compiler Users Guide}, disponível em \url{https://www.haskell.org/ghc/}, acesso em 2026.
+
+\bibitem{latexbook}
+Lamport, L., \emph{LaTeX: A Document Preparation System}, Addison-Wesley, 2.ª Edição, 1994.
+
+\bibitem{hutton}
+Hutton, G., \emph{Programming in Haskell}, Cambridge University Press, 2.ª Edição, 2016.
+
+\bibitem{bird}
+Bird, R., \emph{Thinking Functionally with Haskell}, Cambridge University Press, 2015.
+
+\bibitem{thompson}
+Thompson, S., \emph{Haskell: The Craft of Functional Programming}, Addison-Wesley, 3.ª Edição, 2011.
+\end{thebibliography}
+
+\end{document}
